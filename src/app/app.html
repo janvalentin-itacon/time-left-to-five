@@ -181,6 +181,8 @@
                     <option value="pop">Soft Pop</option>
                     <option value="chime">Double Chime</option>
                     <option value="retro">Retro Beep</option>
+                    <option value="happy">Happy Arpeggio</option>
+                    <option value="celebration">Triumphant Fanfare</option>
                   </select>
                 }
               </div>
@@ -203,6 +205,7 @@
                     <option value="pop">Soft Pop</option>
                     <option value="chime">Double Chime</option>
                     <option value="retro">Retro Beep</option>
+                    <option value="happy">Happy Arpeggio</option>
                   </select>
                 }
               </div>
@@ -225,8 +228,27 @@
                     <option value="pop">Soft Pop</option>
                     <option value="chime">Double Chime</option>
                     <option value="retro">Retro Beep</option>
+                    <option value="happy">Happy Arpeggio</option>
                   </select>
                 }
+              </div>
+
+              <!-- Completion Sound -->
+              <div class="space-y-2 pt-3 mt-3 border-t" [class]="isLight() ? 'border-zinc-200' : 'border-zinc-800'">
+                <label class="block text-sm font-semibold mb-1" [class]="isLight() ? 'text-zinc-600' : 'text-zinc-400'">Completion Sound</label>
+                <select
+                  [value]="soundTypeCompletion()"
+                  (change)="onSoundTypeCompletionChange($event)"
+                  class="w-full border rounded-lg px-3 py-1.5 focus:outline-none transition-colors cursor-pointer text-xs"
+                  [class]="isLight() ? 'bg-zinc-50 border-zinc-300 text-black' : 'bg-zinc-950 border-zinc-800 text-zinc-300'"
+                >
+                  <option value="ding">Classic Ding</option>
+                  <option value="pop">Soft Pop</option>
+                  <option value="chime">Double Chime</option>
+                  <option value="retro">Retro Beep</option>
+                  <option value="happy">Happy Arpeggio</option>
+                  <option value="celebration">Triumphant Fanfare</option>
+                </select>
               </div>
             </div>
           </div>

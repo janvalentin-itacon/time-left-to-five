@@ -28,6 +28,8 @@ export class App implements OnInit, OnDestroy {
   chime60m = signal(false);
   soundType60m = signal('chime');
   
+  soundTypeCompletion = signal('celebration');
+  
   targetHour = signal(17);
   targetMinute = signal(0);
   targetTimeStr = signal('17:00');
@@ -97,6 +99,14 @@ export class App implements OnInit, OnDestroy {
     this.saveSettings();
     if (this.soundEnabled() && this.chime60m()) {
       this.playSound(this.soundType60m());
+    }
+  }
+
+  onSoundTypeCompletionChange(event: any) {
+    this.soundTypeCompletion.set(event.target.value);
+    this.saveSettings();
+    if (this.soundEnabled()) {
+      this.playSound(this.soundTypeCompletion());
     }
   }
 
@@ -202,6 +212,9 @@ export class App implements OnInit, OnDestroy {
       const st60m = localStorage.getItem('soundType60m');
       if (st60m) this.soundType60m.set(st60m);
       
+      const stc = localStorage.getItem('soundTypeCompletion');
+      if (stc) this.soundTypeCompletion.set(stc);
+      
       const s1m = localStorage.getItem('chime1m');
       if (s1m) this.chime1m.set(s1m === 'true');
       
@@ -226,6 +239,7 @@ export class App implements OnInit, OnDestroy {
       localStorage.setItem('soundType1m', this.soundType1m());
       localStorage.setItem('soundType30m', this.soundType30m());
       localStorage.setItem('soundType60m', this.soundType60m());
+      localStorage.setItem('soundTypeCompletion', this.soundTypeCompletion());
       
       localStorage.setItem('chime1m', this.chime1m().toString());
       localStorage.setItem('chime30m', this.chime30m().toString());
@@ -269,6 +283,72 @@ export class App implements OnInit, OnDestroy {
         osc2.start();
         osc1.stop(ctx.currentTime + 1.0);
         osc2.stop(ctx.currentTime + 1.0);
+      } else if (type === 'happy') {
+        const notes = [
+          523.25, // C5
+          659.25, // E5
+          783.99, // G5
+          1046.50, // C6
+          783.99, // G5
+          659.25, // E5
+          523.25, // C5
+          1046.50 // C6 sustained
+        ];
+        
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gainNode = ctx.createGain();
+          
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + (i * 0.15));
+          
+          gainNode.gain.setValueAtTime(0, ctx.currentTime + (i * 0.15));
+          gainNode.gain.linearRampToValueAtTime(0.1, ctx.currentTime + (i * 0.15) + 0.05);
+          
+          if (i === notes.length - 1) {
+            gainNode.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (i * 0.15) + 4.0);
+            osc.connect(gainNode);
+            gainNode.connect(ctx.destination);
+            osc.start(ctx.currentTime + (i * 0.15));
+            osc.stop(ctx.currentTime + (i * 0.15) + 4.0);
+          } else {
+            gainNode.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (i * 0.15) + 0.5);
+            osc.connect(gainNode);
+            gainNode.connect(ctx.destination);
+            osc.start(ctx.currentTime + (i * 0.15));
+            osc.stop(ctx.currentTime + (i * 0.15) + 0.5);
+          }
+        });
+      } else if (type === 'celebration') {
+        const notes = [
+          { f: 523.25, d: 0.2 }, // C5
+          { f: 659.25, d: 0.2 }, // E5
+          { f: 783.99, d: 0.2 }, // G5
+          { f: 1046.50, d: 0.6 }, // C6
+          { f: 783.99, d: 0.2 }, // G5
+          { f: 1046.50, d: 0.8 }  // C6
+        ];
+        
+        let startTime = ctx.currentTime;
+        notes.forEach((note) => {
+          const osc = ctx.createOscillator();
+          const gainNode = ctx.createGain();
+          
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(note.f, startTime);
+          
+          gainNode.gain.setValueAtTime(0, startTime);
+          gainNode.gain.linearRampToValueAtTime(0.2, startTime + 0.05);
+          gainNode.gain.exponentialRampToValueAtTime(0.001, startTime + note.d);
+          
+          osc.connect(gainNode);
+          gainNode.connect(ctx.destination);
+          
+          osc.start(startTime);
+          osc.stop(startTime + note.d);
+          
+          startTime += note.d;
+        });
       } else if (type === 'retro') {
         const osc = ctx.createOscillator();
         const gainNode = ctx.createGain();
@@ -300,6 +380,8 @@ export class App implements OnInit, OnDestroy {
     }
   }
 
+  private previousIsPast: boolean | null = null;
+
   private updateTime() {
     const now = new Date();
     
@@ -317,16 +399,28 @@ export class App implements OnInit, OnDestroy {
     
     const diffMs = targetTimeUTC - now.getTime();
     
-    if (diffMs <= 0) {
-      this.isPast.set(true);
+    const isPastNow = diffMs <= 0;
+    this.isPast.set(isPastNow);
+    
+    if (this.previousIsPast === false && isPastNow) {
+      if (this.soundEnabled()) {
+        this.playSound(this.soundTypeCompletion());
+      }
+    }
+    this.previousIsPast = isPastNow;
+    
+    if (isPastNow) {
       this.hours.set('00');
       this.minutes.set('00');
       this.seconds.set('00');
     } else {
-      this.isPast.set(false);
       const h = Math.floor(diffMs / (1000 * 60 * 60));
       const m = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
       const s = Math.floor((diffMs % (1000 * 60)) / 1000);
+      
+      this.hours.set(h.toString().padStart(2, '0'));
+      this.minutes.set(m.toString().padStart(2, '0'));
+      this.seconds.set(s.toString().padStart(2, '0'));
       
       const currentMinute = now.getMinutes();
       
@@ -346,10 +440,6 @@ export class App implements OnInit, OnDestroy {
         }
       }
       this.lastMinuteBeeped = currentMinute;
-      
-      this.hours.set(h.toString().padStart(2, '0'));
-      this.minutes.set(m.toString().padStart(2, '0'));
-      this.seconds.set(s.toString().padStart(2, '0'));
     }
   }
 }
