@@ -1,13 +1,14 @@
-<main class="min-h-screen bg-zinc-950 flex flex-col items-center justify-center font-sans overflow-hidden relative">
+<main [class]="isLight() ? 'bg-zinc-50' : 'bg-zinc-950'" class="min-h-screen flex flex-col items-center justify-center font-sans overflow-hidden relative transition-colors duration-500">
   <!-- Dynamic Background Effects -->
   <div class="absolute inset-0 w-full h-full pointer-events-none">
     <!-- Subtle Grid Background -->
-    <div class="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+    <div class="absolute inset-0 bg-[size:24px_24px]" [class]="isLight() ? 'bg-[linear-gradient(to_right,#80808020_1px,transparent_1px),linear-gradient(to_bottom,#80808020_1px,transparent_1px)]' : 'bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)]'"></div>
     
     <!-- Motivational Words -->
     @for (word of motivationalWords(); track word.text) {
       <div 
-        class="absolute whitespace-nowrap text-zinc-800 font-black text-3xl md:text-5xl motivational-word blur-[1px]"
+        class="absolute whitespace-nowrap font-black text-3xl md:text-5xl motivational-word blur-[1px] transition-colors duration-500"
+        [class]="isLight() ? 'text-zinc-200' : 'text-zinc-800'"
         [style.top]="word.top"
         [style.left]="word.left"
         [style.animationDuration]="word.duration"
@@ -21,10 +22,10 @@
   <div class="relative z-10 w-full max-w-4xl px-4 flex flex-col items-center">
     <!-- Header -->
     <div class="text-center mb-12">
-      <h1 class="text-zinc-100 text-5xl md:text-7xl font-extrabold tracking-tight mb-4">
+      <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-4 transition-colors duration-500" [class]="isLight() ? 'text-zinc-900' : 'text-zinc-100'">
         {{ displayTime() }} Countdown
       </h1>
-      <p class="text-zinc-400 text-lg md:text-xl font-medium tracking-wide">
+      <p class="text-lg md:text-xl font-medium tracking-wide transition-colors duration-500" [class]="isLight() ? 'text-zinc-500' : 'text-zinc-400'">
         Time remaining until {{ displayTime() }} (UTC-4) today
       </p>
     </div>
@@ -32,14 +33,14 @@
     <!-- Countdown Container -->
     <div class="relative w-full">
       <!-- Card -->
-      <div class="bg-zinc-900 border border-zinc-800 rounded-4xl p-8 md:p-16 shadow-2xl shadow-amber-900/10 w-full">
+      <div class="border rounded-4xl p-8 md:p-16 w-full transition-colors duration-500 shadow-2xl" [class]="isLight() ? 'bg-white border-zinc-200 shadow-zinc-200/50' : 'bg-zinc-900 border-zinc-800 shadow-amber-900/10'">
         @if (isPast()) {
           <div class="flex flex-col items-center justify-center py-8">
             <div class="text-6xl mb-6 animate-bounce">🎉</div>
-            <h2 class="text-4xl md:text-5xl font-bold text-amber-500 text-center mb-2">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-2 transition-colors duration-500" [style.color]="counterColor()">
               Time's Up!
             </h2>
-            <p class="text-zinc-400 text-lg md:text-xl text-center">
+            <p class="text-lg md:text-xl text-center" [class]="isLight() ? 'text-zinc-500' : 'text-zinc-400'">
               It's already past {{ displayTime() }} (UTC-4) today.
             </p>
           </div>
@@ -47,36 +48,36 @@
           <div class="flex flex-row items-center justify-center gap-2 md:gap-8">
             <!-- Hours -->
             <div class="flex flex-col items-center">
-              <div class="bg-zinc-950 border-b-4 border-zinc-800 rounded-2xl w-20 h-20 md:w-40 md:h-40 flex items-center justify-center shadow-inner">
-                <span class="text-4xl md:text-8xl font-black text-amber-500 tabular-nums tracking-tighter">{{ hours() }}</span>
+              <div class="border-b-4 rounded-2xl w-20 h-20 md:w-40 md:h-40 flex items-center justify-center shadow-inner transition-colors duration-500" [class]="isLight() ? 'bg-zinc-50 border-zinc-200' : 'bg-zinc-950 border-zinc-800'">
+                <span class="text-4xl md:text-8xl font-black tabular-nums tracking-tighter transition-colors duration-500" [style.color]="counterColor()">{{ hours() }}</span>
               </div>
-              <span class="mt-4 text-zinc-500 font-semibold uppercase tracking-widest text-[10px] md:text-sm">Hours</span>
+              <span class="mt-4 font-semibold uppercase tracking-widest text-[10px] md:text-sm transition-colors duration-500" [class]="isLight() ? 'text-zinc-400' : 'text-zinc-500'">Hours</span>
             </div>
 
             <!-- Colon -->
             <div class="flex flex-col items-center justify-center pb-8 md:pb-10">
-              <div class="text-3xl md:text-6xl text-zinc-700 animate-pulse font-light">:</div>
+              <div class="text-3xl md:text-6xl animate-pulse font-light transition-colors duration-500" [class]="isLight() ? 'text-zinc-300' : 'text-zinc-700'">:</div>
             </div>
 
             <!-- Minutes -->
             <div class="flex flex-col items-center">
-              <div class="bg-zinc-950 border-b-4 border-zinc-800 rounded-2xl w-20 h-20 md:w-40 md:h-40 flex items-center justify-center shadow-inner">
-                <span class="text-4xl md:text-8xl font-black text-amber-500 tabular-nums tracking-tighter">{{ minutes() }}</span>
+              <div class="border-b-4 rounded-2xl w-20 h-20 md:w-40 md:h-40 flex items-center justify-center shadow-inner transition-colors duration-500" [class]="isLight() ? 'bg-zinc-50 border-zinc-200' : 'bg-zinc-950 border-zinc-800'">
+                <span class="text-4xl md:text-8xl font-black tabular-nums tracking-tighter transition-colors duration-500" [style.color]="counterColor()">{{ minutes() }}</span>
               </div>
-              <span class="mt-4 text-zinc-500 font-semibold uppercase tracking-widest text-[10px] md:text-sm">Minutes</span>
+              <span class="mt-4 font-semibold uppercase tracking-widest text-[10px] md:text-sm transition-colors duration-500" [class]="isLight() ? 'text-zinc-400' : 'text-zinc-500'">Minutes</span>
             </div>
 
             <!-- Colon -->
             <div class="flex flex-col items-center justify-center pb-8 md:pb-10">
-              <div class="text-3xl md:text-6xl text-zinc-700 animate-pulse font-light">:</div>
+              <div class="text-3xl md:text-6xl animate-pulse font-light transition-colors duration-500" [class]="isLight() ? 'text-zinc-300' : 'text-zinc-700'">:</div>
             </div>
 
             <!-- Seconds -->
             <div class="flex flex-col items-center">
-              <div class="bg-zinc-950 border-b-4 border-zinc-800 rounded-2xl w-20 h-20 md:w-40 md:h-40 flex items-center justify-center shadow-inner">
-                <span class="text-4xl md:text-8xl font-black text-amber-500 tabular-nums tracking-tighter">{{ seconds() }}</span>
+              <div class="border-b-4 rounded-2xl w-20 h-20 md:w-40 md:h-40 flex items-center justify-center shadow-inner transition-colors duration-500" [class]="isLight() ? 'bg-zinc-50 border-zinc-200' : 'bg-zinc-950 border-zinc-800'">
+                <span class="text-4xl md:text-8xl font-black tabular-nums tracking-tighter transition-colors duration-500" [style.color]="counterColor()">{{ seconds() }}</span>
               </div>
-              <span class="mt-4 text-zinc-500 font-semibold uppercase tracking-widest text-[10px] md:text-sm">Seconds</span>
+              <span class="mt-4 font-semibold uppercase tracking-widest text-[10px] md:text-sm transition-colors duration-500" [class]="isLight() ? 'text-zinc-400' : 'text-zinc-500'">Seconds</span>
             </div>
           </div>
         }
@@ -84,8 +85,8 @@
     </div>
     
     <!-- Footer info -->
-    <div class="mt-16 text-zinc-500 text-sm flex items-center gap-2 bg-zinc-900 px-4 py-2 rounded-full border border-zinc-800 shadow-sm">
-      <div class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></div>
+    <div class="mt-16 text-sm flex items-center gap-2 px-4 py-2 rounded-full border shadow-sm transition-colors duration-500" [class]="isLight() ? 'bg-white border-zinc-200 text-zinc-400' : 'bg-zinc-900 border-zinc-800 text-zinc-500'">
+      <div class="w-2 h-2 rounded-full animate-pulse transition-colors duration-500" [style.backgroundColor]="counterColor()"></div>
       Syncing in real-time
     </div>
   </div>
@@ -93,7 +94,8 @@
   <!-- Settings Button -->
   <button 
     (click)="toggleSettings()"
-    class="absolute top-4 right-4 bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-amber-500 hover:border-amber-500/50 p-3 rounded-full transition-colors z-50 cursor-pointer"
+    class="absolute top-4 right-4 border p-3 rounded-full transition-colors z-50 cursor-pointer"
+    [class]="isLight() ? 'bg-white border-zinc-200 text-zinc-500 hover:border-zinc-300 hover:text-zinc-800' : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:border-zinc-700 hover:text-white'"
     title="Settings"
   >
     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -104,21 +106,50 @@
 
   <!-- Settings Panel -->
   @if (showSettings()) {
-    <div class="absolute top-16 right-4 bg-zinc-900 border border-zinc-800 rounded-2xl p-6 shadow-2xl z-50 w-80 text-left">
+    <div class="absolute top-16 right-4 border rounded-2xl p-6 shadow-2xl z-50 w-80 text-left transition-colors duration-500" [class]="isLight() ? 'bg-white border-zinc-200' : 'bg-zinc-900 border-zinc-800'">
       <div class="flex justify-between items-center mb-6">
-        <h3 class="text-white font-bold text-lg">Settings</h3>
-        <button (click)="toggleSettings()" class="text-zinc-500 hover:text-white cursor-pointer">
+        <h3 class="font-bold text-lg" [class]="isLight() ? 'text-black' : 'text-white'">Settings</h3>
+        <button (click)="toggleSettings()" class="cursor-pointer transition-colors" [class]="isLight() ? 'text-zinc-400 hover:text-black' : 'text-zinc-500 hover:text-white'">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
       </div>
       
       <div class="space-y-6">
+        <!-- Theme Toggle -->
         <div class="flex items-center justify-between">
-          <label class="block text-zinc-400 text-sm font-semibold">Enable Minute Chime</label>
+          <label class="block text-sm font-semibold" [class]="isLight() ? 'text-zinc-600' : 'text-zinc-400'">Light Theme</label>
+          <button 
+            (click)="toggleTheme()"
+            [style.backgroundColor]="isLight() ? counterColor() : ''"
+            [class]="isLight() ? '' : 'bg-zinc-800'"
+            class="relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none cursor-pointer"
+          >
+            <span 
+              [class]="isLight() ? 'translate-x-6' : 'translate-x-1'"
+              class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform"
+            ></span>
+          </button>
+        </div>
+
+        <!-- Color Picker -->
+        <div class="flex items-center justify-between">
+          <label class="block text-sm font-semibold" [class]="isLight() ? 'text-zinc-600' : 'text-zinc-400'">Accent Color</label>
+          <input 
+            type="color" 
+            [value]="counterColor()" 
+            (input)="onColorChange($event)"
+            class="w-10 h-10 p-0 border-0 rounded-lg cursor-pointer bg-transparent"
+          />
+        </div>
+
+        <!-- Enable Chime Toggle -->
+        <div class="flex items-center justify-between">
+          <label class="block text-sm font-semibold" [class]="isLight() ? 'text-zinc-600' : 'text-zinc-400'">Enable Chime</label>
           <button 
             (click)="toggleSound()"
-            [class]="soundEnabled() ? 'bg-amber-500' : 'bg-zinc-800'"
-            class="relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 focus:ring-offset-zinc-900 cursor-pointer"
+            [style.backgroundColor]="soundEnabled() ? counterColor() : ''"
+            [class]="soundEnabled() ? '' : (isLight() ? 'bg-zinc-300' : 'bg-zinc-800')"
+            class="relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none cursor-pointer"
           >
             <span 
               [class]="soundEnabled() ? 'translate-x-6' : 'translate-x-1'"
@@ -129,13 +160,13 @@
 
         @if (soundEnabled()) {
           <div class="space-y-4 pt-2">
-            <div class="space-y-4 pt-2 border-t border-zinc-800">
-              <label class="block text-zinc-400 text-sm font-semibold mb-2">Chime Intervals</label>
+            <div class="space-y-4 pt-2 border-t" [class]="isLight() ? 'border-zinc-200' : 'border-zinc-800'">
+              <label class="block text-sm font-semibold mb-2" [class]="isLight() ? 'text-zinc-600' : 'text-zinc-400'">Chime Intervals</label>
               
               <div class="space-y-2">
                 <div class="flex items-center justify-between">
-                  <label class="block text-zinc-500 text-sm">Every minute</label>
-                  <button (click)="toggleChime1m()" [class]="chime1m() ? 'bg-amber-500' : 'bg-zinc-800'" class="relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:outline-none cursor-pointer">
+                  <label class="block text-sm" [class]="isLight() ? 'text-zinc-500' : 'text-zinc-500'">Every minute</label>
+                  <button (click)="toggleChime1m()" [style.backgroundColor]="chime1m() ? counterColor() : ''" [class]="chime1m() ? '' : (isLight() ? 'bg-zinc-300' : 'bg-zinc-800')" class="relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:outline-none cursor-pointer">
                     <span [class]="chime1m() ? 'translate-x-5' : 'translate-x-1'" class="inline-block h-3 w-3 transform rounded-full bg-white transition-transform"></span>
                   </button>
                 </div>
@@ -143,7 +174,8 @@
                   <select
                     [value]="soundType1m()"
                     (change)="onSoundType1mChange($event)"
-                    class="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-1.5 text-zinc-300 focus:outline-none focus:border-amber-500 transition-colors cursor-pointer text-xs"
+                    class="w-full border rounded-lg px-3 py-1.5 focus:outline-none transition-colors cursor-pointer text-xs"
+                    [class]="isLight() ? 'bg-zinc-50 border-zinc-300 text-black' : 'bg-zinc-950 border-zinc-800 text-zinc-300'"
                   >
                     <option value="ding">Classic Ding</option>
                     <option value="pop">Soft Pop</option>
@@ -155,8 +187,8 @@
 
               <div class="space-y-2">
                 <div class="flex items-center justify-between">
-                  <label class="block text-zinc-500 text-sm">Every 30 minutes</label>
-                  <button (click)="toggleChime30m()" [class]="chime30m() ? 'bg-amber-500' : 'bg-zinc-800'" class="relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:outline-none cursor-pointer">
+                  <label class="block text-sm" [class]="isLight() ? 'text-zinc-500' : 'text-zinc-500'">Every 30 minutes</label>
+                  <button (click)="toggleChime30m()" [style.backgroundColor]="chime30m() ? counterColor() : ''" [class]="chime30m() ? '' : (isLight() ? 'bg-zinc-300' : 'bg-zinc-800')" class="relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:outline-none cursor-pointer">
                     <span [class]="chime30m() ? 'translate-x-5' : 'translate-x-1'" class="inline-block h-3 w-3 transform rounded-full bg-white transition-transform"></span>
                   </button>
                 </div>
@@ -164,7 +196,8 @@
                   <select
                     [value]="soundType30m()"
                     (change)="onSoundType30mChange($event)"
-                    class="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-1.5 text-zinc-300 focus:outline-none focus:border-amber-500 transition-colors cursor-pointer text-xs"
+                    class="w-full border rounded-lg px-3 py-1.5 focus:outline-none transition-colors cursor-pointer text-xs"
+                    [class]="isLight() ? 'bg-zinc-50 border-zinc-300 text-black' : 'bg-zinc-950 border-zinc-800 text-zinc-300'"
                   >
                     <option value="ding">Classic Ding</option>
                     <option value="pop">Soft Pop</option>
@@ -176,8 +209,8 @@
 
               <div class="space-y-2">
                 <div class="flex items-center justify-between">
-                  <label class="block text-zinc-500 text-sm">Every 60 minutes</label>
-                  <button (click)="toggleChime60m()" [class]="chime60m() ? 'bg-amber-500' : 'bg-zinc-800'" class="relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:outline-none cursor-pointer">
+                  <label class="block text-sm" [class]="isLight() ? 'text-zinc-500' : 'text-zinc-500'">Every 60 minutes</label>
+                  <button (click)="toggleChime60m()" [style.backgroundColor]="chime60m() ? counterColor() : ''" [class]="chime60m() ? '' : (isLight() ? 'bg-zinc-300' : 'bg-zinc-800')" class="relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:outline-none cursor-pointer">
                     <span [class]="chime60m() ? 'translate-x-5' : 'translate-x-1'" class="inline-block h-3 w-3 transform rounded-full bg-white transition-transform"></span>
                   </button>
                 </div>
@@ -185,7 +218,8 @@
                   <select
                     [value]="soundType60m()"
                     (change)="onSoundType60mChange($event)"
-                    class="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-1.5 text-zinc-300 focus:outline-none focus:border-amber-500 transition-colors cursor-pointer text-xs"
+                    class="w-full border rounded-lg px-3 py-1.5 focus:outline-none transition-colors cursor-pointer text-xs"
+                    [class]="isLight() ? 'bg-zinc-50 border-zinc-300 text-black' : 'bg-zinc-950 border-zinc-800 text-zinc-300'"
                   >
                     <option value="ding">Classic Ding</option>
                     <option value="pop">Soft Pop</option>
@@ -199,22 +233,24 @@
         }
 
         <div>
-          <label class="block text-zinc-400 text-sm font-semibold mb-2">Target Time (UTC-4)</label>
+          <label class="block text-sm font-semibold mb-2" [class]="isLight() ? 'text-zinc-600' : 'text-zinc-400'">Target Time (UTC-4)</label>
           <input 
             type="time" 
             [value]="targetTimeStr()" 
             (input)="onTimeChange($event)"
-            class="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-amber-500 transition-colors"
+            class="w-full border rounded-lg px-4 py-2 focus:outline-none transition-colors"
+            [class]="isLight() ? 'bg-zinc-50 border-zinc-300 text-black' : 'bg-zinc-950 border-zinc-800 text-white'"
           />
         </div>
         
         <div>
-          <label class="block text-zinc-400 text-sm font-semibold mb-2">Motivational Words (comma separated)</label>
+          <label class="block text-sm font-semibold mb-2" [class]="isLight() ? 'text-zinc-600' : 'text-zinc-400'">Motivational Words</label>
           <textarea 
             [value]="wordsInputStr()" 
             (input)="onWordsChange($event)"
             rows="4"
-            class="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-amber-500 transition-colors text-sm resize-none"
+            class="w-full border rounded-lg px-4 py-2 focus:outline-none transition-colors text-sm resize-none"
+            [class]="isLight() ? 'bg-zinc-50 border-zinc-300 text-black' : 'bg-zinc-950 border-zinc-800 text-white'"
           ></textarea>
         </div>
       </div>

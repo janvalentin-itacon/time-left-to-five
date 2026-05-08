@@ -16,6 +16,9 @@ export class App implements OnInit, OnDestroy {
   showSettings = signal(false);
   soundEnabled = signal(false);
   
+  isLight = signal(false);
+  counterColor = signal('#f59e0b');
+  
   chime1m = signal(true);
   soundType1m = signal('ding');
   
@@ -124,6 +127,16 @@ export class App implements OnInit, OnDestroy {
     }
   }
 
+  toggleTheme() {
+    this.isLight.set(!this.isLight());
+    this.saveSettings();
+  }
+
+  onColorChange(event: any) {
+    this.counterColor.set(event.target.value);
+    this.saveSettings();
+  }
+
   onWordsChange(event: any) {
     this.wordsInputStr.set(event.target.value);
     this.generateWords();
@@ -169,6 +182,17 @@ export class App implements OnInit, OnDestroy {
       if (savedSound) {
         this.soundEnabled.set(savedSound === 'true');
       }
+      
+      const savedTheme = localStorage.getItem('isLight');
+      if (savedTheme) {
+        this.isLight.set(savedTheme === 'true');
+      }
+      
+      const savedColor = localStorage.getItem('counterColor');
+      if (savedColor) {
+        this.counterColor.set(savedColor);
+      }
+      
       const st1m = localStorage.getItem('soundType1m');
       if (st1m) this.soundType1m.set(st1m);
       
@@ -196,6 +220,8 @@ export class App implements OnInit, OnDestroy {
       localStorage.setItem('targetTime', this.targetTimeStr());
       localStorage.setItem('motivationalWords', this.wordsInputStr());
       localStorage.setItem('soundEnabled', this.soundEnabled().toString());
+      localStorage.setItem('isLight', this.isLight().toString());
+      localStorage.setItem('counterColor', this.counterColor());
       
       localStorage.setItem('soundType1m', this.soundType1m());
       localStorage.setItem('soundType30m', this.soundType30m());
